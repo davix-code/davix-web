@@ -70,3 +70,17 @@ bookBtn.addEventListener("click", async (e) => {
 
   bookBtn.disabled = false;
 });
+const menuToggle = document.getElementById("menu-toggle");
+const menu = document.getElementById("menu");
+const overlay = document.getElementById("overlay");
+
+function toggleMenu() {
+  menu.classList.toggle("active");
+  overlay.classList.toggle("active");
+}
+
+menuToggle.addEventListener("click", toggleMenu);
+overlay.addEventListener("click", toggleMenu);
+menu.querySelectorAll("a").forEach(link =>
+  link.addEventListener("click", toggleMenu)
+);

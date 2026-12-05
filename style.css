@@ -418,3 +418,56 @@ html, body {
     width: 100% !important;
   }
 }
+.menu-toggle,
+.overlay { display: none; }
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 32px;
+        cursor: pointer;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 1001;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -260px;
+        width: 240px;
+        height: 100vh;
+        background: #0b0b12;
+        padding: 90px 24px;
+        transition: right 0.3s ease;
+        z-index: 1000;
+    }
+
+    .menu.active { right: 0; }
+
+    .menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu ul li {
+        display: block;
+        margin: 0;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 999;
+    }
+
+    .overlay.active { display: block; }
+}
